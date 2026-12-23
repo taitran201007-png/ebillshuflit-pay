@@ -3,6 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        // Chon giao dien theo thiet bi ngay tu dau de tranh nhay mau khi tai trang.
+        (() => {
+            const storageKey = 'ebills_theme_preference';
+            let savedTheme = null;
+            try {
+                const stored = localStorage.getItem(storageKey);
+                if (stored === 'light' || stored === 'dark') savedTheme = stored;
+            } catch (_) {}
+
+            const systemPrefersDark = typeof window.matchMedia === 'function'
+                && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute(
+                'data-theme',
+                savedTheme || (systemPrefersDark ? 'dark' : 'light')
+            );
+        })();
+    </script>
     <title>E-Bills | Cổng Thanh Toán Học Phí HUFLIT</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066b3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
 
@@ -20,6 +39,7 @@
 
     <style>
         :root {
+            color-scheme: light;
             --brand-primary: #0066b3;
             --brand-primary-hover: #005294;
             --brand-navy: #07416d;
@@ -59,6 +79,7 @@
         }
 
         [data-theme="dark"] {
+            color-scheme: dark;
             --bg-page: #0b1626;
             --bg-surface: #112036;
             --bg-surface-soft: #152842;
@@ -1465,19 +1486,43 @@
             .replace(/đ/g, 'd')
             .replace(/Đ/g, 'D');
 
+        const THEME_STORAGE_KEY = 'ebills_theme_preference';
+        const systemThemeQuery = typeof window.matchMedia === 'function'
+            ? window.matchMedia('(prefers-color-scheme: dark)')
+            : null;
+
         const isDarkTheme = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+        const getSavedTheme = () => {
+            try {
+                const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                return saved === 'light' || saved === 'dark' ? saved : null;
+            } catch (_) {
+                return null;
+            }
+        };
+
+        const getSystemTheme = () => systemThemeQuery && systemThemeQuery.matches ? 'dark' : 'light';
 
         const getSwalColors = () => isDarkTheme()
             ? { background: '#112036', color: '#f1f6fc' }
             : { background: '#ffffff', color: '#0f2744' };
 
-        const applyTheme = (theme) => {
+        // Mac dinh theo giao dien he thong; chi luu khi nguoi dung tu bam nut doi mau.
+        const applyTheme = (theme, persist = false) => {
             const normalized = theme === 'dark' ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', normalized);
-            localStorage.setItem('ebills_theme', normalized);
+
+            if (persist) {
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, normalized);
+                } catch (_) {}
+            }
 
             const icon = document.getElementById('themeIcon');
             const label = document.getElementById('themeLabel');
+            if (!icon || !label) return;
+
             if (normalized === 'dark') {
                 icon.className = 'fa-solid fa-sun';
                 label.textContent = 'Giao diện sáng';
@@ -1524,12 +1569,24 @@
 
         // --- 3. CORE LOGIC ---
         document.addEventListener('DOMContentLoaded', () => {
-            // Initialize theme (Light by default)
-            const savedTheme = localStorage.getItem('ebills_theme') || 'light';
-            applyTheme(savedTheme);
+            // Neu chua co tuy chon thu cong, tu dong dung che do cua thiet bi/trinh duyet.
+            applyTheme(getSavedTheme() || getSystemTheme());
 
+            // Tu cap nhat neu he dieu hanh doi sang sang/toi trong khi trang dang mo.
+            if (systemThemeQuery) {
+                const syncSystemTheme = (event) => {
+                    if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+                };
+                if (typeof systemThemeQuery.addEventListener === 'function') {
+                    systemThemeQuery.addEventListener('change', syncSystemTheme);
+                } else if (typeof systemThemeQuery.addListener === 'function') {
+                    systemThemeQuery.addListener(syncSystemTheme);
+                }
+            }
+
+            // Nut nay la tuy chon ghi de thu cong; lua chon duoc nho tren thiet bi nay.
             document.getElementById('themeToggle').addEventListener('click', () => {
-                applyTheme(isDarkTheme() ? 'light' : 'dark');
+                applyTheme(isDarkTheme() ? 'light' : 'dark', true);
             });
 
             const searchForm = document.getElementById('searchForm');
