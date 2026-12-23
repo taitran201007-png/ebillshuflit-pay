@@ -938,31 +938,181 @@
             }
         }
 
-        /* Print / Receipt Styling */
+        /* Per-Semester Receipt Modal */
+        .receipt-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            background: rgba(7, 25, 48, 0.58);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .receipt-dialog {
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .receipt-paper {
+            background: #ffffff;
+            color: #0f2744;
+            padding: 28px 28px 22px;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .receipt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #0066b3;
+        }
+
+        .receipt-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #07416d;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .receipt-subtitle {
+            font-size: 0.78rem;
+            color: #4a627d;
+            margin: 2px 0 0;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 9px 0;
+            border-bottom: 1px dashed #d5e2ee;
+            font-size: 0.9rem;
+        }
+
+        .receipt-row span:first-child {
+            color: #4a627d;
+            flex: 0 0 auto;
+        }
+
+        .receipt-row span:last-child {
+            font-weight: 600;
+            color: #0f2744;
+            text-align: right;
+        }
+
+        .receipt-total-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f0f7ff;
+            border: 1px solid #cfe3f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .receipt-total-amount {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #047857;
+        }
+
+        .receipt-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1.5px solid #10b981;
+            background: #ecfdf5;
+            color: #047857;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .receipt-actions {
+            padding: 14px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: var(--bg-surface-soft);
+            border-top: 1px solid var(--border-color);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .btn-receipt-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--brand-primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .btn-receipt-sm {
+            color: #7dd3fc;
+        }
+
+        .btn-receipt-sm:hover {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
+        }
+
+        /* Print / Single-Semester Receipt Styling */
         @media print {
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
             }
-            .no-print, .site-header, .site-footer, #searchSection {
+            .no-print, .site-header, .site-footer, #searchSection, #resultSection {
                 display: none !important;
             }
-            #resultSection {
+            #receiptModal {
+                position: static !important;
                 display: block !important;
-                margin: 0 !important;
+                background: transparent !important;
+                backdrop-filter: none !important;
                 padding: 0 !important;
             }
-            .surface-card, .dashboard-banner {
+            .receipt-dialog {
+                max-width: 100% !important;
+                max-height: none !important;
                 box-shadow: none !important;
                 border: 1px solid #cbd5e1 !important;
-                background: #ffffff !important;
-                color: #000000 !important;
+                border-radius: 12px !important;
             }
-            .banner-eyebrow, .banner-meta, .banner-name {
-                color: #000000 !important;
+            .receipt-paper {
+                border-radius: 12px !important;
             }
-            .table-wrap {
-                overflow: visible !important;
+            .receipt-actions {
+                display: none !important;
             }
         }
     </style>
@@ -1030,7 +1180,7 @@
                                         type="text"
                                         id="mssvInput"
                                         class="form-control form-control-lg lookup-input"
-                                        placeholder="Ví dụ: 25DH740559"
+                                        placeholder="Nhập mã sinh viên"
                                         required
                                         autocomplete="off"
                                     >
@@ -1039,19 +1189,12 @@
                                     <i class="fa-solid fa-magnifying-glass me-2"></i> TRA CỨU HỌC PHÍ
                                 </button>
                             </form>
-
-                            <div class="d-flex align-items-center flex-wrap gap-2 mt-3 pt-3 border-top" style="border-color: var(--border-color) !important;">
-                                <span class="small text-secondary fw-medium">Tra cứu nhanh:</span>
-                                <button type="button" class="quick-chip" id="quickFillBtn" data-mssv="25DH740559">
-                                    <i class="fa-regular fa-clock me-1"></i>25DH740559
-                                </button>
-                            </div>
                         </div>
 
                         <div class="hero-features">
                             <span class="feature-chip"><i class="fa-solid fa-bolt"></i> Cập nhật tức thì</span>
                             <span class="feature-chip"><i class="fa-solid fa-qrcode"></i> Hỗ trợ VietQR</span>
-                            <span class="feature-chip"><i class="fa-solid fa-print"></i> In biên lai gọn gàng</span>
+                            <span class="feature-chip"><i class="fa-solid fa-receipt"></i> Biên lai từng học kỳ</span>
                         </div>
                     </div>
 
@@ -1090,11 +1233,8 @@
                         </div>
 
                         <div class="d-flex flex-wrap gap-2 no-print">
-                            <button type="button" onclick="backToSearch()" class="banner-btn">
+                            <button type="button" onclick="backToSearch()" class="banner-btn banner-btn-solid">
                                 <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
-                            </button>
-                            <button type="button" onclick="window.print()" class="banner-btn banner-btn-solid">
-                                <i class="fa-solid fa-print me-1"></i> In biên lai
                             </button>
                         </div>
                     </div>
@@ -1104,13 +1244,13 @@
                 <div class="row g-3 mb-4">
                     <div class="col-md-4">
                         <div class="surface-card kpi-card">
-                            <div class="kpi-icon green">
-                                <i class="fa-solid fa-circle-check"></i>
+                            <div class="kpi-icon blue">
+                                <i class="fa-solid fa-book-open"></i>
                             </div>
                             <div>
-                                <div class="kpi-label">Tổng học phí đã đóng</div>
-                                <div class="kpi-value" id="kpi-paid">0 VNĐ</div>
-                                <div class="kpi-sub" id="kpi-paid-count">0 hóa đơn hoàn tất</div>
+                                <div class="kpi-label">Học kỳ gần nhất</div>
+                                <div class="kpi-value" id="kpi-latest-term">---</div>
+                                <div class="kpi-sub" id="kpi-latest-sub">---</div>
                             </div>
                         </div>
                     </div>
@@ -1213,6 +1353,7 @@
                                     <th class="text-end">Số Tiền (VNĐ)</th>
                                     <th class="text-center">Hạn Chót</th>
                                     <th class="text-center">Trạng Thái</th>
+                                    <th class="text-center no-print">Biên Lai</th>
                                 </tr>
                             </thead>
                             <tbody id="invoiceList"></tbody>
@@ -1246,6 +1387,19 @@
             </div>
         </div>
     </footer>
+
+    <!-- Per-Semester Receipt Modal -->
+    <div id="receiptModal" class="receipt-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+        <div class="receipt-dialog">
+            <div class="receipt-paper" id="receiptContent"></div>
+            <div class="receipt-actions no-print">
+                <button type="button" class="btn btn-soft px-3" onclick="closeReceipt()">Đóng</button>
+                <button type="button" class="btn btn-brand px-4" onclick="window.print()">
+                    <i class="fa-solid fa-print me-2"></i>In biên lai kỳ này
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Main JavaScript Logic -->
     <script>
@@ -1381,23 +1535,20 @@
             const searchForm = document.getElementById('searchForm');
             const mssvInput = document.getElementById('mssvInput');
             const btnSearch = document.getElementById('btnSearch');
-            const quickFillBtn = document.getElementById('quickFillBtn');
-
-            const lastMssv = localStorage.getItem('ebills_last_mssv');
-            if (lastMssv && db[lastMssv]) {
-                quickFillBtn.dataset.mssv = lastMssv;
-                quickFillBtn.innerHTML = `<i class="fa-regular fa-clock me-1"></i>${lastMssv}`;
-            }
-
-            quickFillBtn.addEventListener('click', () => {
-                mssvInput.value = quickFillBtn.dataset.mssv;
-                searchForm.dispatchEvent(new Event('submit', { cancelable: true }));
-            });
 
             document.getElementById('copyMssvBtn').addEventListener('click', () => {
                 if (activeStudentData) {
                     copyToClipboard(activeStudentData.student.mssv, 'Đã sao chép MSSV');
                 }
+            });
+
+            // Close receipt modal on overlay click or Escape
+            const receiptModal = document.getElementById('receiptModal');
+            receiptModal.addEventListener('click', (e) => {
+                if (e.target === receiptModal) closeReceipt();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeReceipt();
             });
 
             // Table filters
@@ -1425,7 +1576,6 @@
 
                 setTimeout(() => {
                     if (db[mssv]) {
-                        localStorage.setItem('ebills_last_mssv', mssv);
                         activeStudentData = db[mssv];
                         currentStatusFilter = 'ALL';
                         currentYearFilter = 'ALL';
@@ -1466,14 +1616,17 @@
             document.getElementById('st-cohort').textContent = student.cohort;
             document.getElementById('st-faculty').textContent = student.faculty;
 
-            // KPI Calculations
+            // KPI Calculations (no cumulative tuition total)
             const paidInvoices = invoices.filter(inv => inv.status === 'PAID');
             const pendingInvoices = invoices.filter(inv => inv.status === 'PENDING');
-            const totalPaid = paidInvoices.reduce((sum, inv) => sum + inv.amount, 0);
             const totalPending = pendingInvoices.reduce((sum, inv) => sum + inv.amount, 0);
+            const latestInv = pendingInvoices[0] || invoices[0];
 
-            document.getElementById('kpi-paid').textContent = formatVND(totalPaid);
-            document.getElementById('kpi-paid-count').textContent = `${paidInvoices.length} hóa đơn hoàn tất`;
+            document.getElementById('kpi-latest-term').textContent = latestInv
+                ? `${latestInv.semester} · ${latestInv.academic_year}`
+                : '---';
+            document.getElementById('kpi-latest-sub').textContent =
+                `${paidInvoices.length}/${invoices.length} hóa đơn đã hoàn tất`;
 
             document.getElementById('kpi-pending').textContent = formatVND(totalPending);
             document.getElementById('kpi-pending-count').textContent = pendingInvoices.length > 0
@@ -1484,9 +1637,8 @@
             pendingIcon.className = pendingInvoices.length > 0 ? 'kpi-icon red' : 'kpi-icon green';
             pendingIcon.innerHTML = pendingInvoices.length > 0
                 ? '<i class="fa-solid fa-clock"></i>'
-                : '<i class="fa-solid fa-shield-check fa-check-double"></i>';
+                : '<i class="fa-solid fa-check-double"></i>';
 
-            const latestInv = pendingInvoices[0] || invoices[0];
             if (latestInv) {
                 document.getElementById('kpi-due').textContent = latestInv.due_date;
                 document.getElementById('kpi-due-sub').textContent =
@@ -1514,13 +1666,11 @@
                             <i class="fa-solid fa-check"></i>
                         </div>
                         <h4 class="fw-bold mb-2" style="color: var(--paid-text);">Hoàn Tất Thanh Toán!</h4>
-                        <p class="mb-3" style="color: var(--text-secondary);">
-                            Tất cả ${invoices.length} hóa đơn học phí của bạn đều đã được thanh toán đầy đủ.
+                        <p class="mb-0" style="color: var(--text-secondary);">
+                            Các hóa đơn học phí hiện đã được thanh toán đầy đủ.
                             ${latestInv ? `Kỳ gần nhất: <strong>${latestInv.semester} (${latestInv.academic_year})</strong>.` : ''}
+                            <br><span class="small">Chọn nút <strong>Biên lai</strong> ở từng dòng bên dưới để xem hoặc in riêng cho từng học kỳ.</span>
                         </p>
-                        <button type="button" onclick="window.print()" class="btn btn-soft px-4 no-print">
-                            <i class="fa-solid fa-print me-2"></i> In xác nhận / biên lai
-                        </button>
                     </div>
                 `;
             } else {
@@ -1589,16 +1739,18 @@
         const renderTable = (invoices) => {
             const tbody = document.getElementById('invoiceList');
 
-            const filtered = invoices.filter(inv => {
-                const matchStatus = currentStatusFilter === 'ALL' || inv.status === currentStatusFilter;
-                const matchYear = currentYearFilter === 'ALL' || inv.academic_year === currentYearFilter;
-                return matchStatus && matchYear;
-            });
+            const filtered = invoices
+                .map((inv, idx) => ({ inv, idx }))
+                .filter(({ inv }) => {
+                    const matchStatus = currentStatusFilter === 'ALL' || inv.status === currentStatusFilter;
+                    const matchYear = currentYearFilter === 'ALL' || inv.academic_year === currentYearFilter;
+                    return matchStatus && matchYear;
+                });
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="text-center py-4 text-secondary">
+                        <td colspan="6" class="text-center py-4 text-secondary">
                             <i class="fa-regular fa-folder-open me-2"></i>Không có hóa đơn phù hợp với bộ lọc.
                         </td>
                     </tr>
@@ -1606,11 +1758,14 @@
                 return;
             }
 
-            tbody.innerHTML = filtered.map(inv => {
+            tbody.innerHTML = filtered.map(({ inv, idx }) => {
                 const isPaid = inv.status === 'PAID';
                 const badge = isPaid
                     ? `<span class="status-badge status-paid"><i class="fa-solid fa-circle-check"></i> ĐÃ THANH TOÁN</span>`
                     : `<span class="status-badge status-pending"><i class="fa-solid fa-clock"></i> CHỜ THANH TOÁN</span>`;
+                const receiptCell = isPaid
+                    ? `<button type="button" class="btn-receipt-sm" onclick="openReceipt(${idx})"><i class="fa-solid fa-receipt"></i> Biên lai</button>`
+                    : `<span class="text-muted small">—</span>`;
 
                 return `
                     <tr>
@@ -1624,12 +1779,83 @@
                         </td>
                         <td class="text-center text-secondary">${inv.due_date}</td>
                         <td class="text-center">${badge}</td>
+                        <td class="text-center no-print">${receiptCell}</td>
                     </tr>
                 `;
             }).join('');
         };
 
+        window.openReceipt = (invoiceIndex) => {
+            if (!activeStudentData) return;
+            const { student, invoices } = activeStudentData;
+            const inv = invoices[invoiceIndex];
+            if (!inv || inv.status !== 'PAID') return;
+
+            const printedAt = new Date().toLocaleString('vi-VN');
+            document.getElementById('receiptContent').innerHTML = `
+                <div class="receipt-header">
+                    <div>
+                        <img
+                            src="https://e-bills.vn/assets/merchant/huflit/themedefault/home/imgs/Logo.png"
+                            alt="HUFLIT"
+                            height="38"
+                            onerror="this.style.display='none';"
+                        >
+                        <h4 class="receipt-title mt-2" id="receiptTitle">Biên Lai Thanh Toán Học Phí</h4>
+                        <p class="receipt-subtitle">Học kỳ: <strong>${inv.semester} (${inv.academic_year})</strong></p>
+                    </div>
+                    <span class="receipt-stamp"><i class="fa-solid fa-circle-check"></i> ĐÃ THANH TOÁN</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Mã hóa đơn</span>
+                    <span class="font-monospace">${inv.invoice_code}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Họ và tên sinh viên</span>
+                    <span class="text-uppercase">${student.full_name}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Mã số sinh viên (MSSV)</span>
+                    <span class="font-monospace">${student.mssv}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Khóa / Khoa - Ngành</span>
+                    <span>${student.cohort} · ${student.faculty}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Nội dung thu</span>
+                    <span>${inv.title} ${inv.semester} (${inv.academic_year})</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Hạn chót thanh toán</span>
+                    <span>${inv.due_date}</span>
+                </div>
+                <div class="receipt-row" style="border-bottom: none;">
+                    <span>Ngày xuất biên lai</span>
+                    <span>${printedAt}</span>
+                </div>
+
+                <div class="receipt-total-box">
+                    <div>
+                        <div class="small text-secondary fw-semibold">Số tiền học kỳ ${inv.semester} (${inv.academic_year})</div>
+                        <div class="small text-muted">Trạng thái: Đã hoàn tất thanh toán</div>
+                    </div>
+                    <div class="receipt-total-amount">${formatVND(inv.amount)}</div>
+                </div>
+            `;
+
+            document.getElementById('receiptModal').classList.remove('d-none');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeReceipt = () => {
+            document.getElementById('receiptModal').classList.add('d-none');
+            document.body.style.overflow = '';
+        };
+
         window.backToSearch = () => {
+            closeReceipt();
             document.getElementById('resultSection').classList.add('d-none');
             document.getElementById('searchSection').classList.remove('d-none');
             document.getElementById('mssvInput').value = '';
