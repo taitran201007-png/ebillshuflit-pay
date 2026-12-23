@@ -1,347 +1,1251 @@
 <!DOCTYPE html>
-<html lang="vi" data-bs-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Bills Pro | Tra Cứu Học Phí HUFLIT</title>
-    
+    <title>E-Bills | Cổng Thanh Toán Học Phí HUFLIT</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066b3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Be Vietnam Pro (optimized for Vietnamese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <style>
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --glass-hover-border: rgba(255, 255, 255, 0.3);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            --primary-gradient: linear-gradient(45deg, #0d6efd, #0dcaf0);
+            --brand-primary: #0066b3;
+            --brand-primary-hover: #005294;
+            --brand-navy: #07416d;
+            --brand-sky: #0ea5e9;
+            --brand-cyan-soft: #e6f4ff;
+
+            /* Light Theme Tokens (Default) */
+            --bg-page: #f3f8fc;
+            --bg-surface: #ffffff;
+            --bg-surface-soft: #f8fbff;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --bg-input: #f8fbff;
+            --bg-table-head: #eef5fc;
+            --bg-table-hover: #f3f8ff;
+            --bg-transfer: #f0f7ff;
+            --border-color: #dce7f3;
+            --border-strong: #c5d9ec;
+
+            --text-primary: #0f2744;
+            --text-secondary: #4a627d;
+            --text-muted: #6c829b;
+
+            --paid-bg: #e9f9f1;
+            --paid-text: #047857;
+            --paid-border: #a7f3d0;
+
+            --pending-bg: #fef2f2;
+            --pending-text: #b91c1c;
+            --pending-border: #fecaca;
+
+            --shadow-sm: 0 4px 14px rgba(7, 65, 109, 0.06);
+            --shadow-md: 0 12px 32px rgba(7, 65, 109, 0.09);
+            --shadow-lg: 0 20px 50px rgba(7, 65, 109, 0.14);
+
+            --footer-fade: linear-gradient(90deg, #e7f4ff 0%, #e7f4ff 48%, rgba(231, 244, 255, 0.82) 66%, rgba(231, 244, 255, 0.18) 100%);
+            --banner-fade: linear-gradient(95deg, rgba(7, 65, 109, 0.94) 0%, rgba(0, 102, 179, 0.86) 52%, rgba(0, 102, 179, 0.28) 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0b1626;
+            --bg-surface: #112036;
+            --bg-surface-soft: #152842;
+            --bg-header: rgba(11, 22, 38, 0.96);
+            --bg-input: #0e1c30;
+            --bg-table-head: #172c48;
+            --bg-table-hover: #19304f;
+            --bg-transfer: #0c1b2e;
+            --border-color: #213856;
+            --border-strong: #2d4c73;
+
+            --text-primary: #f1f6fc;
+            --text-secondary: #b6c7dc;
+            --text-muted: #8ea4bf;
+
+            --paid-bg: rgba(16, 185, 129, 0.16);
+            --paid-text: #34d399;
+            --paid-border: rgba(16, 185, 129, 0.4);
+
+            --pending-bg: rgba(239, 68, 68, 0.16);
+            --pending-text: #f87171;
+            --pending-border: rgba(239, 68, 68, 0.4);
+
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.45);
+
+            --footer-fade: linear-gradient(90deg, #0d1c30 0%, #0d1c30 48%, rgba(13, 28, 48, 0.85) 68%, rgba(13, 28, 48, 0.32) 100%);
+            --banner-fade: linear-gradient(95deg, rgba(7, 25, 48, 0.94) 0%, rgba(0, 82, 148, 0.86) 54%, rgba(0, 82, 148, 0.38) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
         }
 
         body {
-            background: url('https://e-bills.vn/assets/merchant/huflit/themedefault/home/imgs/bg.jpg') center/cover fixed, #0f172a;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(circle at 8% 10%, rgba(14, 165, 233, 0.12), transparent 36%),
+                radial-gradient(circle at 92% 4%, rgba(0, 102, 179, 0.1), transparent 34%),
+                radial-gradient(circle at 50% 96%, rgba(14, 165, 233, 0.08), transparent 40%);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .glass-overlay {
-            position: fixed; 
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: -1;
-        }
-
-        .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
+        /* --- Header / Navbar --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-header);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 24px;
-            color: white;
-            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .glass-card:hover {
-            border-color: var(--glass-hover-border);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        .top-accent-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-primary) 55%, var(--brand-sky) 100%);
         }
 
-        .glass-input {
-            background: rgba(0, 0, 0, 0.4) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            color: white !important;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-        }
-        
-        .glass-input:focus {
-            box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.4) !important;
-            border-color: #0dcaf0 !important;
-            background: rgba(0, 0, 0, 0.6) !important;
-        }
-
-        .glass-input::placeholder { 
-            color: rgba(255, 255, 255, 0.5); 
-            text-transform: none;
-        }
-
-        .btn-glow {
-            background: var(--primary-gradient);
-            border: none;
-            color: white;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-glow:hover { 
-            box-shadow: 0 0 20px rgba(13, 202, 240, 0.6); 
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .badge-paid { 
-            background-color: rgba(16, 185, 129, 0.2); 
-            color: #34d399; 
-            border: 1px solid #10b981;
-        }
-
-        .badge-pending { 
-            background-color: rgba(239, 68, 68, 0.2); 
-            color: #f87171; 
-            border: 1px solid #ef4444;
-        }
-        
-        .table-dark {
-            --bs-table-bg: transparent;
-            --bs-table-color: #fff;
-        }
-
-        .table-hover tbody tr:hover { 
-            background-color: rgba(255, 255, 255, 0.05); 
-            color: #fff; 
-        }
-
-        .table-secondary { 
-            --bs-table-bg: rgba(255, 255, 255, 0.1); 
-            color: #fff; 
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
-        }
-
-        .payment-meta {
-            color: rgba(255, 255, 255, 0.72);
-        }
-
-        .payment-amount {
-            color: #f87171;
-            font-size: clamp(1.9rem, 4vw, 2.45rem);
-            letter-spacing: -0.5px;
-        }
-
-        .transfer-box {
-            background: rgba(2, 6, 23, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.38);
-            border-radius: 12px;
-            padding: 14px 16px;
+        .brand-wrap {
             display: flex;
             align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        [data-theme="dark"] .brand-logo-wrap {
+            background: #ffffff;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border-strong);
+        }
+
+        .brand-subtitle {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+            line-height: 1.25;
+        }
+
+        [data-theme="dark"] .brand-subtitle {
+            color: #60b8ff;
+        }
+
+        .brand-subtitle span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: var(--text-muted);
+        }
+
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            transform: translateY(-1px);
+        }
+
+        [data-theme="dark"] .theme-toggle-btn:hover {
+            border-color: #7dd3fc;
+            color: #7dd3fc;
+        }
+
+        /* --- Main Layout --- */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+        }
+
+        .surface-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+        }
+
+        /* --- Search Hero View --- */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--brand-cyan-soft);
+            color: var(--brand-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 102, 179, 0.14);
+        }
+
+        [data-theme="dark"] .hero-badge {
+            background: rgba(14, 165, 233, 0.15);
+            color: #7dd3fc;
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: var(--brand-navy);
+        }
+
+        [data-theme="dark"] .hero-title {
+            color: #f4f8ff;
+        }
+
+        .hero-title .accent {
+            color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .hero-title .accent {
+            color: #38bdf8;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feature-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-chip i {
+            color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .feature-chip i {
+            color: #38bdf8;
+        }
+
+        .lookup-card {
+            padding: 26px;
+        }
+
+        .lookup-input {
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-strong);
+            color: var(--text-primary);
+            border-radius: 14px;
+            padding: 14px 16px 14px 44px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+        }
+
+        .lookup-input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .lookup-input:focus {
+            background: var(--bg-surface);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(0, 102, 179, 0.14);
+            color: var(--text-primary);
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap > i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .btn-brand {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #0284c7 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 22px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            box-shadow: 0 10px 22px rgba(0, 102, 179, 0.24);
+            transition: all 0.2s ease;
+        }
+
+        .btn-brand:hover, .btn-brand:focus {
+            background: linear-gradient(135deg, var(--brand-primary-hover) 0%, var(--brand-primary) 100%);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px rgba(0, 102, 179, 0.32);
+        }
+
+        .btn-soft {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-soft:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            background: var(--bg-surface-soft);
+        }
+
+        .quick-chip {
+            border: 1px dashed var(--border-strong);
+            background: var(--bg-surface-soft);
+            color: var(--brand-primary);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] .quick-chip {
+            color: #7dd3fc;
+        }
+
+        .quick-chip:hover {
+            border-style: solid;
+            border-color: var(--brand-primary);
+            background: var(--brand-cyan-soft);
+        }
+
+        /* Campus Visual Showcase */
+        .campus-frame {
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            aspect-ratio: 4 / 3;
+            background: #cce6f8;
+        }
+
+        [data-theme="dark"] .campus-frame {
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .campus-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 58% center;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .campus-frame:hover img {
+            transform: scale(1.025);
+        }
+
+        .campus-caption {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px rgba(7, 65, 109, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 12px;
         }
 
-        .transfer-content {
-            flex: 1;
-            min-width: 0;
-            color: #22d3ee;
+        [data-theme="dark"] .campus-caption {
+            background: rgba(11, 22, 38, 0.82);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .campus-caption-title {
             font-weight: 700;
-            font-family: Consolas, "Courier New", monospace;
-            line-height: 1.55;
+            font-size: 0.92rem;
+            color: var(--brand-navy);
+            margin: 0;
+        }
+
+        [data-theme="dark"] .campus-caption-title {
+            color: #ffffff;
+        }
+
+        .campus-caption-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .campus-caption-icon {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            background: var(--brand-primary);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+        }
+
+        /* --- Dashboard View --- */
+        .dashboard-banner {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background-color: var(--brand-navy);
+            background-image: var(--banner-fade), url('assets/huflit-campus.png');
+            background-size: cover;
+            background-position: center, right 42%;
+            color: #ffffff;
+            padding: 26px 28px;
+        }
+
+        .banner-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #bae6fd;
+        }
+
+        .banner-name {
+            font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+            font-weight: 800;
+            margin: 4px 0 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .banner-meta {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+        }
+
+        .banner-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .banner-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .banner-btn-solid {
+            background: #ffffff;
+            color: var(--brand-navy);
+            border-color: #ffffff;
+        }
+
+        .banner-btn-solid:hover {
+            background: #e6f4ff;
+            color: var(--brand-navy);
+        }
+
+        /* KPI Cards */
+        .kpi-card {
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .kpi-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            flex: 0 0 auto;
+        }
+
+        .kpi-icon.green {
+            background: var(--paid-bg);
+            color: var(--paid-text);
+        }
+
+        .kpi-icon.red {
+            background: var(--pending-bg);
+            color: var(--pending-text);
+        }
+
+        .kpi-icon.blue {
+            background: var(--brand-cyan-soft);
+            color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .kpi-icon.blue {
+            background: rgba(14, 165, 233, 0.18);
+            color: #7dd3fc;
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .kpi-value {
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        /* Info List */
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-heading i {
+            color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .section-heading i {
+            color: #38bdf8;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            flex: 0 0 auto;
+        }
+
+        .info-value {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        .inline-copy-btn {
+            border: none;
+            background: transparent;
+            color: var(--brand-primary);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        [data-theme="dark"] .inline-copy-btn {
+            color: #38bdf8;
+        }
+
+        .inline-copy-btn:hover {
+            background: var(--brand-cyan-soft);
+        }
+
+        /* Payment Zone */
+        .paid-state-box {
+            background: var(--paid-bg);
+            border: 1px solid var(--paid-border);
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+
+        .paid-check-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #10b981;
+            color: #fff;
+            display: inline-grid;
+            place-items: center;
+            font-size: 2rem;
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.28);
+            margin-bottom: 14px;
+        }
+
+        .payment-amount {
+            color: var(--pending-text);
+            font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .transfer-box {
+            background: var(--bg-transfer);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .transfer-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-weight: 700;
+            color: var(--brand-primary);
+            font-size: 0.92rem;
             overflow-wrap: anywhere;
         }
 
-        .copy-payment-btn {
-            flex: 0 0 auto;
-            width: 42px;
-            height: 42px;
-            border: 0;
-            border-radius: 10px;
-            background: rgba(34, 211, 238, 0.12);
-            color: #22d3ee;
-            transition: transform 0.2s ease, background 0.2s ease;
+        [data-theme="dark"] .transfer-value {
+            color: #38bdf8;
         }
 
-        .copy-payment-btn:hover {
-            background: rgba(34, 211, 238, 0.22);
-            transform: translateY(-1px);
+        .copy-btn {
+            flex: 0 0 auto;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--brand-primary);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        [data-theme="dark"] .copy-btn {
+            color: #7dd3fc;
+        }
+
+        .copy-btn:hover {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
         }
 
         .qr-shell {
             display: inline-block;
-            background: #fff;
+            background: #ffffff;
             padding: 10px;
             border-radius: 18px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
         }
 
         .qr-shell img {
             display: block;
-            width: min(100%, 260px);
+            width: min(100%, 220px);
             border-radius: 12px;
         }
 
-        /* Utility transition classes */
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        @media (max-width: 768px) {
-            .container {
-                padding-top: 1.5rem !important;
-                padding-bottom: 1.5rem !important;
-            }
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
-            .text-center.mb-5 {
-                margin-bottom: 1.75rem !important;
-            }
+        .status-paid {
+            background: var(--paid-bg);
+            color: var(--paid-text);
+            border: 1px solid var(--paid-border);
+        }
 
-            .text-center.mb-5 img {
-                height: 60px;
-            }
+        .status-pending {
+            background: var(--pending-bg);
+            color: var(--pending-text);
+            border: 1px solid var(--pending-border);
+        }
 
-            .text-center.mb-5 h1 {
-                font-size: clamp(1.7rem, 8vw, 2.4rem);
-                letter-spacing: 1px !important;
-                line-height: 1.15;
-            }
+        /* Filter Pills */
+        .filter-pill {
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface-soft);
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
 
-            .text-center.mb-5 p {
-                font-size: 0.95rem;
-            }
+        .filter-pill:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
 
-            .glass-card {
-                padding: 18px;
-                border-radius: 14px;
-            }
+        .filter-pill.active {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(0, 102, 179, 0.22);
+        }
 
-            #searchSection {
-                max-width: 100% !important;
-            }
+        .filter-select {
+            background-color: var(--bg-surface-soft);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 6px 32px 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
 
-            #resultSection .col-lg-5,
-            #resultSection .col-lg-7,
-            #resultSection .col-12 {
-                padding-left: 8px;
-                padding-right: 8px;
-            }
+        [data-theme="dark"] .filter-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b6c7dc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        }
 
-            #st-name {
-                font-size: 1rem !important;
-                text-align: right;
-                max-width: 65%;
-            }
+        .filter-select:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.14);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+        }
 
-            #st-faculty {
-                max-width: 65%;
-            }
+        /* Invoice Table */
+        .invoice-table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-primary);
+            --bs-table-hover-bg: var(--bg-table-hover);
+            --bs-table-hover-color: var(--text-primary);
+            --bs-table-border-color: var(--border-color);
+            margin-bottom: 0;
+        }
 
-            .table-responsive {
-                border-radius: 12px;
-            }
+        .invoice-table thead th {
+            background: var(--bg-table-head);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1.5px solid var(--border-strong);
+            padding: 13px 16px;
+            white-space: nowrap;
+        }
 
-            .table th,
-            .table td {
+        .invoice-table tbody td {
+            padding: 15px 16px;
+            vertical-align: middle;
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .invoice-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-wrap {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        /* --- Footer with Campus Fade (inspired by e-bills.vn/pay/huflit) --- */
+        .site-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-campus-strip {
+            position: relative;
+            background-image: var(--footer-fade), url('assets/huflit-campus.png');
+            background-size: cover;
+            background-position: center, right 46%;
+            padding: 34px 0;
+        }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .footer-title {
+            color: #e6f4ff;
+        }
+
+        .footer-text {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .footer-bottom {
+            background: var(--brand-primary);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.8rem;
+            padding: 11px 0;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.42s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 767.98px) {
+            .brand-logo {
+                height: 38px;
+            }
+            .brand-divider, .brand-subtitle {
+                display: none;
+            }
+            .lookup-card {
+                padding: 20px;
+            }
+            .dashboard-banner {
+                padding: 20px;
+                background-position: center, center;
+            }
+            .footer-campus-strip {
+                background-image: linear-gradient(180deg, rgba(231, 244, 255, 0.95) 0%, rgba(231, 244, 255, 0.86) 100%), url('assets/huflit-campus.png');
+            }
+            [data-theme="dark"] .footer-campus-strip {
+                background-image: linear-gradient(180deg, rgba(13, 28, 48, 0.95) 0%, rgba(13, 28, 48, 0.88) 100%), url('assets/huflit-campus.png');
+            }
+            .invoice-table th, .invoice-table td {
                 white-space: nowrap;
-                font-size: 0.9rem;
-            }
-
-            .transfer-box {
-                align-items: flex-start;
-            }
-
-            .qr-shell img {
-                width: min(100%, 235px);
             }
         }
 
+        /* Print / Receipt Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print, .site-header, .site-footer, #searchSection {
+                display: none !important;
+            }
+            #resultSection {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .surface-card, .dashboard-banner {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .banner-eyebrow, .banner-meta, .banner-name {
+                color: #000000 !important;
+            }
+            .table-wrap {
+                overflow: visible !important;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="glass-overlay"></div>
-    
-    <div class="container py-5 content-wrapper position-relative">
-        <!-- Header -->
-        <div class="text-center mb-5">
-            <img src="https://e-bills.vn/assets/merchant/huflit/themedefault/home/imgs/Logo.png" alt="HUFLIT Logo" height="80" class="mb-3 drop-shadow">
-            <h1 class="fw-bold text-white text-uppercase" style="letter-spacing: 2px;">Cổng Thanh Toán Trực Tuyến</h1>
-            <p class="text-light opacity-75">Trang cá nhân để tra cứu trạng thái học phí</p>
-            
+    <!-- Sticky Header -->
+    <header class="site-header">
+        <div class="top-accent-bar"></div>
+        <div class="container py-2 py-md-3 d-flex align-items-center justify-content-between gap-3">
+            <a href="#" onclick="event.preventDefault(); backToSearch();" class="brand-wrap">
+                <div class="brand-logo-wrap">
+                    <img
+                        src="https://e-bills.vn/assets/merchant/huflit/themedefault/home/imgs/Logo.png"
+                        alt="HUFLIT Logo"
+                        class="brand-logo"
+                        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
+                    >
+                    <span id="logoFallback" style="display:none;" class="fw-bold text-primary align-items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i> HUFLIT
+                    </span>
+                </div>
+                <div class="brand-divider"></div>
+                <div class="brand-subtitle">
+                    Cổng Thanh Toán Trực Tuyến
+                    <span>Tra cứu học phí & hóa đơn sinh viên</span>
+                </div>
+            </a>
+
+            <button type="button" id="themeToggle" class="theme-toggle-btn no-print" aria-label="Đổi giao diện sáng hoặc tối">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                <span id="themeLabel">Giao diện tối</span>
+            </button>
         </div>
+    </header>
 
-        <!-- Section 1: Search Form -->
-        <div id="searchSection" class="glass-card mx-auto fade-in" style="max-width: 500px;">
-            <form id="searchForm">
-                <div class="mb-4">
-                    <label for="mssvInput" class="form-label text-light fw-semibold">Nhập Mã Sinh Viên</label>
-                    <input type="text" id="mssvInput" class="form-control form-control-lg glass-input text-center fw-bold" placeholder="Mã sinh viên" required autocomplete="off">
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <div class="container py-4 py-lg-5">
+
+            <!-- Section 1: Search Hero View -->
+            <section id="searchSection" class="fade-in">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <!-- Left: Heading & Search Card -->
+                    <div class="col-lg-6">
+                        <span class="hero-badge mb-3">
+                            <i class="fa-solid fa-shield-halved"></i> E-Bills HUFLIT · Tra cứu trực tuyến
+                        </span>
+
+                        <h1 class="hero-title mb-3">
+                            Tra Cứu &amp; Thanh Toán <span class="accent">Học Phí</span> Nhanh Chóng
+                        </h1>
+
+                        <p class="hero-desc mb-4">
+                            Kiểm tra trạng thái học phí theo từng học kỳ, xem lịch sử hóa đơn và thanh toán thuận tiện qua mã QR VietQR ngay trên điện thoại hoặc máy tính.
+                        </p>
+
+                        <div class="surface-card lookup-card mb-4">
+                            <form id="searchForm">
+                                <label for="mssvInput" class="form-label fw-semibold mb-2">
+                                    Mã số sinh viên (MSSV)
+                                </label>
+                                <div class="input-icon-wrap mb-3">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <input
+                                        type="text"
+                                        id="mssvInput"
+                                        class="form-control form-control-lg lookup-input"
+                                        placeholder="Ví dụ: 25DH740559"
+                                        required
+                                        autocomplete="off"
+                                    >
+                                </div>
+                                <button type="submit" class="btn btn-brand btn-lg w-100" id="btnSearch">
+                                    <i class="fa-solid fa-magnifying-glass me-2"></i> TRA CỨU HỌC PHÍ
+                                </button>
+                            </form>
+
+                            <div class="d-flex align-items-center flex-wrap gap-2 mt-3 pt-3 border-top" style="border-color: var(--border-color) !important;">
+                                <span class="small text-secondary fw-medium">Tra cứu nhanh:</span>
+                                <button type="button" class="quick-chip" id="quickFillBtn" data-mssv="25DH740559">
+                                    <i class="fa-regular fa-clock me-1"></i>25DH740559
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-features">
+                            <span class="feature-chip"><i class="fa-solid fa-bolt"></i> Cập nhật tức thì</span>
+                            <span class="feature-chip"><i class="fa-solid fa-qrcode"></i> Hỗ trợ VietQR</span>
+                            <span class="feature-chip"><i class="fa-solid fa-print"></i> In biên lai gọn gàng</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Framed School Campus Image -->
+                    <div class="col-lg-6">
+                        <div class="campus-frame">
+                            <img src="assets/huflit-campus.png" alt="Khuôn viên Trường Đại học Ngoại ngữ - Tin học TP. Hồ Chí Minh (HUFLIT)">
+                            <div class="campus-caption">
+                                <div>
+                                    <p class="campus-caption-title">HUFLIT · TP. Hồ Chí Minh</p>
+                                    <p class="campus-caption-sub">Trường Đại học Ngoại ngữ - Tin học</p>
+                                </div>
+                                <div class="campus-caption-icon">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-lg w-100 fw-bold btn-glow" id="btnSearch">
-                    <i class="fa-solid fa-magnifying-glass me-2"></i> TRA CỨU
-                </button>
-            </form>
-        </div>
+            </section>
 
-        <!-- Section 2: Dashboard Results (Hidden by default) -->
-        <div id="resultSection" class="row mt-4" style="display: none;">
-            <!-- Back Button -->
-            <div class="col-12 mb-3">
-                <button onclick="backToSearch()" class="btn btn-outline-light btn-sm rounded-pill px-3 transition-all hover-scale">
-                    <i class="fa-solid fa-arrow-left me-1"></i> Quay lại tìm kiếm
-                </button>
-            </div>
+            <!-- Section 2: Dashboard Results -->
+            <section id="resultSection" class="d-none fade-in">
+                <!-- Campus Student Banner -->
+                <div class="dashboard-banner mb-4">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                        <div>
+                            <div class="banner-eyebrow">
+                                <i class="fa-solid fa-user-graduate me-1"></i> Hồ sơ học phí sinh viên
+                            </div>
+                            <h2 class="banner-name text-uppercase" id="banner-name">---</h2>
+                            <div class="banner-meta">
+                                <span><i class="fa-regular fa-id-badge me-1"></i> MSSV: <strong id="banner-mssv"></strong></span>
+                                <span><i class="fa-solid fa-layer-group me-1"></i> <span id="banner-cohort"></span></span>
+                            </div>
+                        </div>
 
-            <!-- Left Column: Student Info -->
-            <div class="col-lg-5 mb-4">
-                <div class="glass-card h-100">
-                    <h4 class="border-bottom border-secondary pb-2 mb-4 text-white">
-                        <i class="fa-solid fa-user-graduate text-info me-2"></i> Thông Tin Sinh Viên
-                    </h4>
-                    <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
-                        <span class="text-light opacity-75">MSSV:</span> 
-                        <span id="st-mssv" class="fw-bold text-white font-monospace fs-5"></span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
-                        <span class="text-light opacity-75">Họ Tên:</span> 
-                        <span id="st-name" class="fw-bold text-warning text-uppercase fs-5"></span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
-                        <span class="text-light opacity-75">Khóa/Ngành:</span> 
-                        <span id="st-faculty" class="fw-bold text-white text-end"></span>
+                        <div class="d-flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="backToSearch()" class="banner-btn">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
+                            </button>
+                            <button type="button" onclick="window.print()" class="banner-btn banner-btn-solid">
+                                <i class="fa-solid fa-print me-1"></i> In biên lai
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Right Column: Payment & QR -->
-            <div class="col-lg-7 mb-4">
-                <div class="glass-card h-100">
-                    <h4 class="border-bottom border-secondary pb-2 mb-4 text-white">
-                        <i class="fa-solid fa-qrcode text-info me-2"></i> Thông Tin Chuyển Khoản
-                    </h4>
-                    <div id="payment-zone" class="fade-in">
-                        <!-- Injected via JavaScript -->
+
+                <!-- Summary KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="surface-card kpi-card">
+                            <div class="kpi-icon green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-label">Tổng học phí đã đóng</div>
+                                <div class="kpi-value" id="kpi-paid">0 VNĐ</div>
+                                <div class="kpi-sub" id="kpi-paid-count">0 hóa đơn hoàn tất</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="surface-card kpi-card">
+                            <div class="kpi-icon red" id="kpi-pending-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-label">Cần thanh toán</div>
+                                <div class="kpi-value" id="kpi-pending">0 VNĐ</div>
+                                <div class="kpi-sub" id="kpi-pending-count">Không có khoản nợ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="surface-card kpi-card">
+                            <div class="kpi-icon blue">
+                                <i class="fa-regular fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-label">Hạn chót gần nhất</div>
+                                <div class="kpi-value" id="kpi-due">--/--/----</div>
+                                <div class="kpi-sub" id="kpi-due-sub">---</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Bottom Table: Invoice History -->
-            <div class="col-12">
-                <div class="glass-card">
-                    <h4 class="mb-4 text-white">
-                        <i class="fa-solid fa-file-invoice-dollar text-info me-2"></i> Mã Hóa Đơn
-                    </h4>
-                    <div class="table-responsive">
-                        <table class="table table-dark table-hover table-borderless text-center align-middle m-0">
-                            <thead class="table-secondary">
+                <!-- Student Info & Payment Zone -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-5">
+                        <div class="surface-card p-4 h-100">
+                            <h3 class="section-heading">
+                                <i class="fa-solid fa-user-graduate"></i> Thông Tin Sinh Viên
+                            </h3>
+
+                            <div class="info-row">
+                                <span class="info-label">Mã sinh viên</span>
+                                <span class="info-value font-monospace d-inline-flex align-items-center gap-1">
+                                    <span id="st-mssv"></span>
+                                    <button type="button" class="inline-copy-btn no-print" id="copyMssvBtn" title="Sao chép MSSV" aria-label="Sao chép MSSV">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </span>
+                            </div>
+
+                            <div class="info-row">
+                                <span class="info-label">Họ và tên</span>
+                                <span class="info-value text-uppercase" id="st-name"></span>
+                            </div>
+
+                            <div class="info-row">
+                                <span class="info-label">Khóa học</span>
+                                <span class="info-value" id="st-cohort"></span>
+                            </div>
+
+                            <div class="info-row">
+                                <span class="info-label">Khoa / Ngành</span>
+                                <span class="info-value" id="st-faculty"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="surface-card p-4 h-100">
+                            <h3 class="section-heading">
+                                <i class="fa-solid fa-qrcode"></i> Trạng Thái &amp; Thông Tin Chuyển Khoản
+                            </h3>
+                            <div id="payment-zone"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice History Table -->
+                <div class="surface-card p-4">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+                        <h3 class="section-heading mb-0 pb-0 border-0">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> Lịch Sử Hóa Đơn
+                        </h3>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 no-print">
+                            <button type="button" class="filter-pill active" data-filter="ALL">Tất cả (<span id="count-all">0</span>)</button>
+                            <button type="button" class="filter-pill" data-filter="PAID">Đã thanh toán (<span id="count-paid">0</span>)</button>
+                            <button type="button" class="filter-pill" data-filter="PENDING">Chờ thanh toán (<span id="count-pending">0</span>)</button>
+                            <select id="yearFilter" class="form-select form-select-sm filter-select w-auto" aria-label="Lọc theo năm học">
+                                <option value="ALL">Tất cả năm học</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap table-responsive">
+                        <table class="table invoice-table table-hover align-middle">
+                            <thead>
                                 <tr>
-                                    <th class="py-3">Mã Hóa Đơn</th>
-                                    <th class="py-3 text-start">Nội Dung Thu</th>
-                                    <th class="py-3">Tổng Tiền (VNĐ)</th>
-                                    <th class="py-3">Hạn Chót</th>
-                                    <th class="py-3">Trạng Thái</th>
+                                    <th>Mã Hóa Đơn</th>
+                                    <th>Nội Dung Thu</th>
+                                    <th class="text-end">Số Tiền (VNĐ)</th>
+                                    <th class="text-center">Hạn Chót</th>
+                                    <th class="text-center">Trạng Thái</th>
                                 </tr>
                             </thead>
-                            <tbody id="invoiceList">
-                                <!-- Injected via JavaScript -->
-                            </tbody>
+                            <tbody id="invoiceList"></tbody>
                         </table>
                     </div>
                 </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer with Campus Fade -->
+    <footer class="site-footer">
+        <div class="footer-campus-strip">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-7">
+                        <h4 class="footer-title">Trường Đại học Ngoại ngữ - Tin học TP. Hồ Chí Minh (HUFLIT)</h4>
+                        <p class="footer-text">
+                            <i class="fa-solid fa-location-dot me-2 text-primary"></i>828 Sư Vạn Hạnh, Phường 13, Quận 10, TP. Hồ Chí Minh<br>
+                            <i class="fa-solid fa-phone me-2 text-primary"></i>(028) 3863 2052 &nbsp;·&nbsp;
+                            <i class="fa-solid fa-envelope me-1 text-primary"></i>contact@huflit.edu.vn
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+        <div class="footer-bottom">
+            <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-1">
+                <span>E-Bills Portal · Tra cứu học phí HUFLIT</span>
+                <span>© 2026</span>
+            </div>
+        </div>
+    </footer>
 
     <!-- Main JavaScript Logic -->
     <script>
@@ -386,16 +1290,20 @@
             }
         };
 
-        let db = JSON.parse(JSON.stringify(initialDB));
-
-        // --- 2. TIỆN ÍCH (Utilities) ---
-        const formatVND = (amount) => new Intl.NumberFormat('vi-VN').format(amount) + ' VNĐ';
-
         const BANK_CONFIG = {
             bankId: "MB",
+            bankLabel: "MB Bank",
             accountNo: "0931441536",
             accountName: "NGUYEN THANH NGAN"
         };
+
+        let db = JSON.parse(JSON.stringify(initialDB));
+        let activeStudentData = null;
+        let currentStatusFilter = 'ALL';
+        let currentYearFilter = 'ALL';
+
+        // --- 2. UTILITIES ---
+        const formatVND = (amount) => new Intl.NumberFormat('vi-VN').format(amount) + ' VNĐ';
 
         const removeAccents = (str) => str
             .normalize('NFD')
@@ -403,7 +1311,29 @@
             .replace(/đ/g, 'd')
             .replace(/Đ/g, 'D');
 
-        const copyToClipboard = async (value) => {
+        const isDarkTheme = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+        const getSwalColors = () => isDarkTheme()
+            ? { background: '#112036', color: '#f1f6fc' }
+            : { background: '#ffffff', color: '#0f2744' };
+
+        const applyTheme = (theme) => {
+            const normalized = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', normalized);
+            localStorage.setItem('ebills_theme', normalized);
+
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (normalized === 'dark') {
+                icon.className = 'fa-solid fa-sun';
+                label.textContent = 'Giao diện sáng';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                label.textContent = 'Giao diện tối';
+            }
+        };
+
+        const copyToClipboard = async (value, successMsg = 'Đã sao chép vào bộ nhớ tạm') => {
             try {
                 if (navigator.clipboard && window.isSecureContext) {
                     await navigator.clipboard.writeText(value);
@@ -422,151 +1352,290 @@
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
-                    title: 'Đã sao chép nội dung chuyển khoản',
+                    title: successMsg,
                     showConfirmButton: false,
                     timer: 1800,
-                    background: '#1e293b',
-                    color: '#fff'
+                    ...getSwalColors()
                 });
-            } catch (error) {
+            } catch {
                 Swal.fire({
                     icon: 'error',
                     title: 'Không thể sao chép',
-                    text: 'Bạn hãy nhấn giữ để sao chép nội dung chuyển khoản.',
-                    background: '#1e293b',
-                    color: '#fff'
+                    text: 'Bạn hãy chọn và sao chép thủ công nhé.',
+                    confirmButtonColor: '#0066b3',
+                    ...getSwalColors()
                 });
             }
         };
-        // --- 3. LOGIC HIỂN THỊ & XỬ LÝ (Core Logic) ---
 
+        // --- 3. CORE LOGIC ---
         document.addEventListener('DOMContentLoaded', () => {
+            // Initialize theme (Light by default)
+            const savedTheme = localStorage.getItem('ebills_theme') || 'light';
+            applyTheme(savedTheme);
+
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                applyTheme(isDarkTheme() ? 'light' : 'dark');
+            });
+
             const searchForm = document.getElementById('searchForm');
             const mssvInput = document.getElementById('mssvInput');
             const btnSearch = document.getElementById('btnSearch');
-            const searchSection = document.getElementById('searchSection');
-            const resultSection = document.getElementById('resultSection');
+            const quickFillBtn = document.getElementById('quickFillBtn');
 
+            const lastMssv = localStorage.getItem('ebills_last_mssv');
+            if (lastMssv && db[lastMssv]) {
+                quickFillBtn.dataset.mssv = lastMssv;
+                quickFillBtn.innerHTML = `<i class="fa-regular fa-clock me-1"></i>${lastMssv}`;
+            }
+
+            quickFillBtn.addEventListener('click', () => {
+                mssvInput.value = quickFillBtn.dataset.mssv;
+                searchForm.dispatchEvent(new Event('submit', { cancelable: true }));
+            });
+
+            document.getElementById('copyMssvBtn').addEventListener('click', () => {
+                if (activeStudentData) {
+                    copyToClipboard(activeStudentData.student.mssv, 'Đã sao chép MSSV');
+                }
+            });
+
+            // Table filters
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentStatusFilter = btn.dataset.filter;
+                    if (activeStudentData) renderTable(activeStudentData.invoices);
+                });
+            });
+
+            document.getElementById('yearFilter').addEventListener('change', (e) => {
+                currentYearFilter = e.target.value;
+                if (activeStudentData) renderTable(activeStudentData.invoices);
+            });
+
+            // Search submit
             searchForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const mssv = mssvInput.value.trim().toUpperCase();
-                
-                btnSearch.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> ĐANG TÌM KIẾM...';
+
+                btnSearch.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> ĐANG TRA CỨU...';
                 btnSearch.disabled = true;
 
                 setTimeout(() => {
                     if (db[mssv]) {
-                        renderDashboard(db[mssv]);
-                        searchSection.style.display = 'none';
-                        resultSection.classList.add('fade-in');
-                        resultSection.style.display = 'flex';
+                        localStorage.setItem('ebills_last_mssv', mssv);
+                        activeStudentData = db[mssv];
+                        currentStatusFilter = 'ALL';
+                        currentYearFilter = 'ALL';
+                        document.querySelectorAll('.filter-pill').forEach(b => {
+                            b.classList.toggle('active', b.dataset.filter === 'ALL');
+                        });
+
+                        renderDashboard(activeStudentData);
+                        document.getElementById('searchSection').classList.add('d-none');
+                        const resultSection = document.getElementById('resultSection');
+                        resultSection.classList.remove('d-none');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
                     } else {
                         Swal.fire({
-                            icon: 'error', title: 'Không tìm thấy!', text: 'Mã sinh viên không tồn tại trong hệ thống.',
-                            background: '#1e293b', color: '#fff', confirmButtonColor: '#3b82f6'
+                            icon: 'error',
+                            title: 'Không tìm thấy!',
+                            text: 'Mã sinh viên không tồn tại trong hệ thống.',
+                            confirmButtonColor: '#0066b3',
+                            ...getSwalColors()
                         });
                     }
-                    btnSearch.innerHTML = '<i class="fa-solid fa-magnifying-glass me-2"></i> TRA CỨU';
+                    btnSearch.innerHTML = '<i class="fa-solid fa-magnifying-glass me-2"></i> TRA CỨU HỌC PHÍ';
                     btnSearch.disabled = false;
-                }, 800);
+                }, 450);
             });
         });
 
-        // Render Giao diện
         const renderDashboard = (data) => {
             const { student, invoices } = data;
-            
+
+            // Banner & Student Card
+            document.getElementById('banner-name').textContent = student.full_name;
+            document.getElementById('banner-mssv').textContent = student.mssv;
+            document.getElementById('banner-cohort').textContent = `${student.cohort} · ${student.faculty}`;
+
             document.getElementById('st-mssv').textContent = student.mssv;
             document.getElementById('st-name').textContent = student.full_name;
-            document.getElementById('st-faculty').innerHTML = `${student.cohort} <br> <small class="text-info">${student.faculty}</small>`;
+            document.getElementById('st-cohort').textContent = student.cohort;
+            document.getElementById('st-faculty').textContent = student.faculty;
 
-            const pendingInv = invoices.find(inv => inv.status === 'PENDING');
+            // KPI Calculations
+            const paidInvoices = invoices.filter(inv => inv.status === 'PAID');
+            const pendingInvoices = invoices.filter(inv => inv.status === 'PENDING');
+            const totalPaid = paidInvoices.reduce((sum, inv) => sum + inv.amount, 0);
+            const totalPending = pendingInvoices.reduce((sum, inv) => sum + inv.amount, 0);
+
+            document.getElementById('kpi-paid').textContent = formatVND(totalPaid);
+            document.getElementById('kpi-paid-count').textContent = `${paidInvoices.length} hóa đơn hoàn tất`;
+
+            document.getElementById('kpi-pending').textContent = formatVND(totalPending);
+            document.getElementById('kpi-pending-count').textContent = pendingInvoices.length > 0
+                ? `${pendingInvoices.length} hóa đơn đang chờ`
+                : 'Không có khoản đang chờ';
+
+            const pendingIcon = document.getElementById('kpi-pending-icon');
+            pendingIcon.className = pendingInvoices.length > 0 ? 'kpi-icon red' : 'kpi-icon green';
+            pendingIcon.innerHTML = pendingInvoices.length > 0
+                ? '<i class="fa-solid fa-clock"></i>'
+                : '<i class="fa-solid fa-shield-check fa-check-double"></i>';
+
+            const latestInv = pendingInvoices[0] || invoices[0];
+            if (latestInv) {
+                document.getElementById('kpi-due').textContent = latestInv.due_date;
+                document.getElementById('kpi-due-sub').textContent =
+                    `${latestInv.semester} (${latestInv.academic_year}) · ${latestInv.status === 'PAID' ? 'Đã thanh toán' : 'Chờ thanh toán'}`;
+            }
+
+            // Filter counts & Year dropdown
+            document.getElementById('count-all').textContent = invoices.length;
+            document.getElementById('count-paid').textContent = paidInvoices.length;
+            document.getElementById('count-pending').textContent = pendingInvoices.length;
+
+            const years = [...new Set(invoices.map(i => i.academic_year))];
+            const yearFilter = document.getElementById('yearFilter');
+            yearFilter.innerHTML = '<option value="ALL">Tất cả năm học</option>' +
+                years.map(y => `<option value="${y}">${y}</option>`).join('');
+
+            // Payment Zone
+            const pendingInv = pendingInvoices[0];
             const paymentZone = document.getElementById('payment-zone');
 
             if (!pendingInv) {
                 paymentZone.innerHTML = `
-                    <div class="text-center py-5 fade-in">
-                        <i class="fa-solid fa-circle-check text-success mb-3" style="font-size: 60px; filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));"></i>
-                        <h4 class="text-white fw-bold">Hoàn Tất Thanh Toán!</h4>
-                        <p class="text-light opacity-75 mt-2 mb-0">Không có khoản học phí nào đang chờ thanh toán.</p>
+                    <div class="paid-state-box">
+                        <div class="paid-check-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2" style="color: var(--paid-text);">Hoàn Tất Thanh Toán!</h4>
+                        <p class="mb-3" style="color: var(--text-secondary);">
+                            Tất cả ${invoices.length} hóa đơn học phí của bạn đều đã được thanh toán đầy đủ.
+                            ${latestInv ? `Kỳ gần nhất: <strong>${latestInv.semester} (${latestInv.academic_year})</strong>.` : ''}
+                        </p>
+                        <button type="button" onclick="window.print()" class="btn btn-soft px-4 no-print">
+                            <i class="fa-solid fa-print me-2"></i> In xác nhận / biên lai
+                        </button>
                     </div>
                 `;
-                renderTable(invoices);
-                return;
+            } else {
+                const transferContent = `EB ${student.mssv} ${removeAccents(student.full_name).toUpperCase()} THANH TOAN`;
+                const qrUrl = `https://img.vietqr.io/image/${BANK_CONFIG.bankId}-${BANK_CONFIG.accountNo}-compact2.png?amount=${pendingInv.amount}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(BANK_CONFIG.accountName)}`;
+
+                paymentZone.innerHTML = `
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-7">
+                            <div class="small text-secondary mb-1">
+                                Mã hóa đơn: <strong class="font-monospace">${pendingInv.invoice_code}</strong> · Hạn chót: <strong>${pendingInv.due_date}</strong>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <div class="payment-amount mb-0">${formatVND(pendingInv.amount)}</div>
+                                <button type="button" class="copy-btn" onclick="copyToClipboard('${pendingInv.amount}', 'Đã sao chép số tiền')" title="Sao chép số tiền" aria-label="Sao chép số tiền">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <div class="mb-2">
+                                <div class="small text-secondary fw-medium mb-1">Ngân hàng / Số tài khoản</div>
+                                <div class="transfer-box">
+                                    <div class="transfer-value">${BANK_CONFIG.bankLabel} · ${BANK_CONFIG.accountNo}</div>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('${BANK_CONFIG.accountNo}', 'Đã sao chép số tài khoản')" aria-label="Sao chép số tài khoản">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <div class="small text-secondary fw-medium mb-1">Chủ tài khoản</div>
+                                <div class="transfer-box">
+                                    <div class="transfer-value">${BANK_CONFIG.accountName}</div>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('${BANK_CONFIG.accountName}', 'Đã sao chép tên chủ tài khoản')" title="Sao chép tên chủ tài khoản" aria-label="Sao chép tên chủ tài khoản">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="small text-secondary fw-medium mb-1">Nội dung chuyển khoản <span class="text-danger">(bắt buộc)</span></div>
+                                <div class="transfer-box">
+                                    <div class="transfer-value">${transferContent}</div>
+                                    <button type="button" class="copy-btn" data-copy="${transferContent}" onclick="copyToClipboard(this.dataset.copy, 'Đã sao chép nội dung chuyển khoản')" aria-label="Sao chép nội dung chuyển khoản">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5 text-center">
+                            <div class="qr-shell">
+                                <img src="${qrUrl}" alt="Mã QR VietQR thanh toán học phí">
+                            </div>
+                            <div class="small text-secondary mt-2">
+                                ${pendingInv.semester} · ${pendingInv.academic_year}
+                            </div>
+                        </div>
+                    </div>
+                `;
             }
-
-            const transferContent = `EB ${student.mssv} ${removeAccents(student.full_name).toUpperCase()} THANH TOAN`;
-            const qrUrl = `https://img.vietqr.io/image/${BANK_CONFIG.bankId}-${BANK_CONFIG.accountNo}-compact2.png?amount=${pendingInv.amount}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(BANK_CONFIG.accountName)}`;
-
-            paymentZone.innerHTML = `
-                <div class="row align-items-center g-4 fade-in">
-                    <div class="col-md-7 text-start">
-                        <p class="payment-meta mb-1">Mã đơn: <b class="text-white font-monospace">${pendingInv.invoice_code}</b></p>
-                        <p class="payment-meta mb-1 mt-3">Số tiền thanh toán:</p>
-                        <div class="payment-amount fw-bold mb-3">${formatVND(pendingInv.amount)}</div>
-
-                        <p class="payment-meta mb-2">Nội dung chuyển khoản <span class="text-warning">(Bắt buộc)</span>:</p>
-                        <div class="transfer-box">
-                            <div class="transfer-content">${transferContent}</div>
-                            <button
-                                type="button"
-                                class="copy-payment-btn"
-                                onclick="copyToClipboard(this.dataset.copy)"
-                                data-copy="${transferContent}"
-                                aria-label="Sao chép nội dung chuyển khoản"
-                                title="Sao chép"
-                            >
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="col-md-5 text-center">
-                        <div class="qr-shell">
-                            <img src="${qrUrl}" alt="Mã QR VietQR thanh toán">
-                        </div>
-                        <div class="mt-3 text-light opacity-75 small">
-                            ${pendingInv.semester} · ${pendingInv.academic_year} · Hạn ${pendingInv.due_date}
-                        </div>
-                    </div>
-                </div>
-            `;
 
             renderTable(invoices);
         };
 
-        // Vẽ Bảng Mã Hóa Đơn
         const renderTable = (invoices) => {
             const tbody = document.getElementById('invoiceList');
-            tbody.innerHTML = '';
-            
-            invoices.forEach(inv => {
-                const isPaid = inv.status === 'PAID';
-                const badge = isPaid 
-                    ? `<span class="badge badge-paid px-3 py-2 rounded-pill"><i class="fa-solid fa-check-circle me-1"></i> ĐÃ THANH TOÁN</span>`
-                    : `<span class="badge badge-pending px-3 py-2 rounded-pill"><i class="fa-solid fa-clock me-1"></i> CHỜ THANH TOÁN</span>`;
-                
-                tbody.innerHTML += `
+
+            const filtered = invoices.filter(inv => {
+                const matchStatus = currentStatusFilter === 'ALL' || inv.status === currentStatusFilter;
+                const matchYear = currentYearFilter === 'ALL' || inv.academic_year === currentYearFilter;
+                return matchStatus && matchYear;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
                     <tr>
-                        <td class="font-monospace text-light">${inv.invoice_code}</td>
-                        <td class="text-start">
-                            <b class="text-white">${inv.title}</b><br>
-                            <small class="text-info">${inv.semester} (${inv.academic_year})</small>
+                        <td colspan="5" class="text-center py-4 text-secondary">
+                            <i class="fa-regular fa-folder-open me-2"></i>Không có hóa đơn phù hợp với bộ lọc.
                         </td>
-                        <td class="fw-bold ${isPaid ? 'text-success' : 'text-danger'}">${formatVND(inv.amount)}</td>
-                        <td class="text-light opacity-75">${inv.due_date}</td>
-                        <td>${badge}</td>
                     </tr>
                 `;
-            });
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(inv => {
+                const isPaid = inv.status === 'PAID';
+                const badge = isPaid
+                    ? `<span class="status-badge status-paid"><i class="fa-solid fa-circle-check"></i> ĐÃ THANH TOÁN</span>`
+                    : `<span class="status-badge status-pending"><i class="fa-solid fa-clock"></i> CHỜ THANH TOÁN</span>`;
+
+                return `
+                    <tr>
+                        <td class="font-monospace fw-semibold">${inv.invoice_code}</td>
+                        <td>
+                            <div class="fw-bold">${inv.title}</div>
+                            <div class="small text-secondary">${inv.semester} (${inv.academic_year})</div>
+                        </td>
+                        <td class="text-end fw-bold" style="color: ${isPaid ? 'var(--paid-text)' : 'var(--pending-text)'};">
+                            ${formatVND(inv.amount)}
+                        </td>
+                        <td class="text-center text-secondary">${inv.due_date}</td>
+                        <td class="text-center">${badge}</td>
+                    </tr>
+                `;
+            }).join('');
         };
 
-        // Nút Quay lại
         window.backToSearch = () => {
-            document.getElementById('resultSection').style.display = 'none';
-            document.getElementById('searchSection').style.display = 'block';
+            document.getElementById('resultSection').classList.add('d-none');
+            document.getElementById('searchSection').classList.remove('d-none');
             document.getElementById('mssvInput').value = '';
+            activeStudentData = null;
             db = JSON.parse(JSON.stringify(initialDB));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
     </script>
 </body>
